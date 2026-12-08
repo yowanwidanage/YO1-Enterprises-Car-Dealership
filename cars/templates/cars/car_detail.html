@@ -1,0 +1,124 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<div class="car-detail-container">
+
+    <!-- Back to Cars -->
+    <a href="{% url 'car_list' %}" class="back-button">
+        &larr; Back to All Cars
+    </a>
+
+    <!-- Car Heading -->
+    <div class="car-detail-heading">
+        <h1>{{ car.make }} {{ car.model }}</h1>
+        <p>{{ car.year }} | {{ car.category }}</p>
+    </div>
+
+    <!-- Main Car Image -->
+    <div class="car-detail-image">
+        {% if car.image %}
+            <img src="{{ car.image.url }}"
+                 alt="{{ car.make }} {{ car.model }}">
+        {% else %}
+            <p>No main image available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Additional Gallery Images -->
+    {% if car.images.all %}
+        <div class="car-gallery">
+            <h2>More Images</h2>
+
+            <div class="gallery-grid">
+                {% for car_image in car.images.all %}
+                    <div class="gallery-item">
+                        <img src="{{ car_image.image.url }}"
+                             alt="{{ car.make }} {{ car.model }}">
+
+                        {% if car_image.caption %}
+                            <p>{{ car_image.caption }}</p>
+                        {% endif %}
+                    </div>
+                {% empty %}
+                    <p>No additional images available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Car Information -->
+    <div class="car-information">
+
+        <div class="car-price-section">
+            <h2>Price</h2>
+            <p class="car-detail-price">
+                Rs. {{ car.price|floatformat:2 }}
+            </p>
+        </div>
+
+        <div class="car-specifications">
+            <h2>Vehicle Specifications</h2>
+
+            <div class="specification-grid">
+
+                <div class="specification-item">
+                    <span>Make</span>
+                    <strong>{{ car.make }}</strong>
+                </div>
+
+                <div class="specification-item">
+                    <span>Model</span>
+                    <strong>{{ car.model }}</strong>
+                </div>
+
+                <div class="specification-item">
+                    <span>Year</span>
+                    <strong>{{ car.year }}</strong>
+                </div>
+
+                <div class="specification-item">
+                    <span>Category</span>
+                    <strong>{{ car.category }}</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="car-description">
+            <h2>Vehicle Description</h2>
+            <p>{{ car.description|linebreaks }}</p>
+        </div>
+
+        <!-- Availability -->
+        <div class="car-availability">
+            {% if car.is_sold %}
+                <p class="sold-status">This vehicle has been sold.</p>
+            {% else %}
+                <p class="available-status">
+                    This vehicle is available.
+                </p>
+
+                <div class="car-action-buttons">
+
+                    <a href="{% url 'book_test_drive' car.pk %}"
+                       class="test-drive-button">
+                        Book a Test Drive
+                    </a>
+
+                    <a href="{% url 'enquiry' %}?car={{ car.pk }}"
+                       class="enquiry-button">
+                        Enquire About This Car
+                    </a>
+
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

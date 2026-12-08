@@ -1,0 +1,202 @@
+
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Our Car Collection</h1>
+    <p>Explore our collection of quality vehicles at YO[1] ENTERPRISES.</p>
+</section>
+
+<!-- Car Search and Filter Section -->
+<section class="filter-section">
+
+    <h2>Find Your Perfect Car</h2>
+
+    <form method="GET" action="{% url 'car_list' %}" class="filter-form">
+
+        <!-- Manufacturer Filter -->
+        <div class="filter-group">
+            <label for="make">Manufacturer</label>
+
+            <select name="make" id="make">
+                <option value="">All Manufacturers</option>
+
+                {% for make in makes %}
+                    <option value="{{ make }}"
+                        {% if selected_make == make %}selected{% endif %}>
+                        {{ make }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+            <label for="category">Category</label>
+
+            <select name="category" id="category">
+                <option value="">All Categories</option>
+
+                {% for value, label in categories %}
+                    <option value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <!-- Minimum Price -->
+        <div class="filter-group">
+            <label for="min_price">Minimum Price (Rs.)</label>
+
+            <input
+                type="number"
+                name="min_price"
+                id="min_price"
+                value="{{ min_price }}"
+                min="0"
+                placeholder="Minimum Price">
+        </div>
+
+        <!-- Maximum Price -->
+        <div class="filter-group">
+            <label for="max_price">Maximum Price (Rs.)</label>
+
+            <input
+                type="number"
+                name="max_price"
+                id="max_price"
+                value="{{ max_price }}"
+                min="0"
+                placeholder="Maximum Price">
+        </div>
+
+        <!-- Price Sorting -->
+        <div class="filter-group">
+            <label for="sort">Sort by Price</label>
+
+            <select name="sort" id="sort">
+
+                <option value="">Default Order</option>
+
+                <option value="low"
+                    {% if selected_sort == 'low' %}selected{% endif %}>
+                    Lowest to Highest
+                </option>
+
+                <option value="high"
+                    {% if selected_sort == 'high' %}selected{% endif %}>
+                    Highest to Lowest
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Buttons -->
+        <div class="filter-actions">
+            <button type="submit" class="filter-button">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'car_list' %}" class="reset-button">
+                Reset
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- Car Listings Section -->
+<section class="car-listing-section">
+
+    <div class="section-heading">
+        <h2>Available Vehicles</h2>
+        <p>Find the vehicle that matches your lifestyle.</p>
+    </div>
+
+    {% if cars %}
+
+        <div class="car-grid">
+
+            {% for car in cars %}
+
+                <div class="car-card">
+
+                    <!-- Main Car Photograph -->
+                    <div class="car-image">
+
+                        {% if car.image %}
+                            <img
+                                src="{{ car.image.url }}"
+                                alt="{{ car.make }} {{ car.model }}">
+                        {% else %}
+                            <div class="no-image">
+                                No Image Available
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Car Information -->
+                    <div class="car-info">
+
+                        <h3>{{ car.make }} {{ car.model }}</h3>
+
+                        <p class="car-category">
+                            {{ car.category }}
+                        </p>
+
+                        <div class="car-details">
+
+                            <span>Year: {{ car.year }}</span>
+
+                        </div>
+
+                        <p class="car-price">
+                            Rs. {{ car.price|floatformat:2 }}
+                        </p>
+
+                        <a
+                            href="{% url 'car_detail' car.pk %}"
+                            class="details-button">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- No Matching Cars -->
+        <div class="no-cars-message">
+
+            <h3>No Cars Found</h3>
+
+            <p>
+                Sorry, no vehicles match your selected filters.
+                Please try different search options.
+            </p>
+
+            <a href="{% url 'car_list' %}" class="reset-button">
+                View All Cars
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

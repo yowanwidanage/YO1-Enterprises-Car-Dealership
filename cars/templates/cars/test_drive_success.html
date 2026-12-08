@@ -1,0 +1,42 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<section class="booking-success-page">
+
+    <div class="booking-success-container">
+
+        <div class="booking-success-icon">✓</div>
+
+        <h1>Test Drive Booking Submitted!</h1>
+
+        <p>
+            Thank you for choosing YO[1] ENTERPRISES.
+            Your test drive request has been successfully recorded.
+        </p>
+
+        <div class="booking-confirmation-details">
+
+            <h3>Selected Vehicle</h3>
+
+            <p>
+                {{ car.make }} {{ car.model }} ({{ car.year }})
+            </p>
+
+        </div>
+
+        <p>
+            Our team will review your booking and contact you
+            using the details you provided.
+        </p>
+
+        <a href="{% url 'car_list' %}" class="booking-home-button">
+            Browse More Cars
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

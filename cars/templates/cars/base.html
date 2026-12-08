@@ -1,0 +1,143 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            YO[1] ENTERPRISES | Car Dealership
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'cars/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+
+        <nav class="site-navbar">
+
+            <!-- Website Logo -->
+            <a href="{% url 'home' %}" class="site-logo">
+                YO[1] ENTERPRISES
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="site-nav-links">
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'car_list' %}">
+                    Our Cars
+                </a>
+
+                <a href="{% url 'about' %}">
+                    About Us
+                </a>
+
+                <a href="{% url 'contact' %}">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Website Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Company Information -->
+            <div class="footer-section">
+
+                <h2>YO[1] ENTERPRISES</h2>
+
+                <p>
+                    Your trusted destination for finding
+                    quality vehicles. Explore our collection
+                    and discover your next vehicle with us.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+
+                <h3>Quick Links</h3>
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'car_list' %}">
+                    Our Cars
+                </a>
+
+                <a href="{% url 'about' %}">
+                    About Us
+                </a>
+
+                <a href="{% url 'contact' %}">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+            <!-- Customer Services -->
+            <div class="footer-section">
+
+                <h3>Customer Services</h3>
+
+                <a href="{% url 'enquiry' %}">
+                    Send an Enquiry
+                </a>
+
+                <a href="{% url 'car_list' %}">
+                    Browse Vehicles
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; {% now "Y" %} YO[1] ENTERPRISES.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

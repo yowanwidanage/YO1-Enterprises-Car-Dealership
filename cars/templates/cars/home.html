@@ -1,0 +1,180 @@
+
+{% extends 'cars/base.html' %}
+
+{% block title %}
+Home | YO[1] ENTERPRISES
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                YOUR JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+                Find Your Perfect
+                <span>Drive.</span>
+            </h1>
+
+            <p>
+                Discover quality vehicles at competitive
+                prices. Explore our collection and find
+                the perfect car for your lifestyle.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'car_list' %}"
+                   class="btn btn-primary">
+                    Explore Our Cars
+                </a>
+
+                <a href="#featured"
+                   class="btn btn-outline">
+                    Featured Vehicles
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Introduction -->
+
+<section class="intro-section">
+
+    <div class="container">
+
+        <span class="eyebrow">WELCOME TO YO[1]</span>
+
+        <h2>Quality Cars. Better Journeys.</h2>
+
+        <p>
+            At YO[1] ENTERPRISES, we make finding your
+            next vehicle simple. Browse our collection
+            of cars and discover a vehicle that matches
+            your needs and budget.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Featured Cars -->
+
+<section class="featured-section" id="featured">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">OUR COLLECTION</span>
+
+                <h2>Featured Vehicles</h2>
+            </div>
+
+            <a href="{% url 'car_list' %}"
+               class="text-link">
+                View All Cars →
+            </a>
+
+        </div>
+
+
+        <div class="car-grid">
+
+            {% for car in featured_cars %}
+
+                <div class="car-card">
+
+                    <div class="car-image">
+
+                        {% if car.image %}
+
+                            <img src="{{ car.image.url }}"
+                                 alt="{{ car.make }} {{ car.model }}">
+
+                        {% endif %}
+
+                        <span class="car-category">
+                            {{ car.category }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="car-info">
+
+                        <h3>
+                            {{ car.make }} {{ car.model }}
+                        </h3>
+
+                        <p class="car-year">
+                            {{ car.year }}
+                        </p>
+
+                        <h3 class="car-price">
+                            LKR {{ car.price|floatformat:2 }}
+                        </h3>
+
+                        <a href="{% url 'car_detail' car.pk %}"
+                           class="btn btn-primary btn-full">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No featured vehicles are available yet.
+                    Please check back soon.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Call to Action -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2>Ready to Find Your Next Car?</h2>
+
+        <p>
+            Explore our available vehicles today.
+        </p>
+
+        <a href="{% url 'car_list' %}"
+           class="btn btn-white">
+            Browse All Vehicles
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

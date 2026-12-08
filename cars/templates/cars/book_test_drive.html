@@ -1,0 +1,80 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<section class="booking-page">
+
+    <div class="booking-container">
+
+        <div class="booking-heading">
+            <h1>Book a Test Drive</h1>
+
+            <p>
+                Experience your preferred vehicle before making
+                your decision.
+            </p>
+        </div>
+
+        <!-- Selected Car Information -->
+        <div class="booking-car-info">
+
+            {% if car.image %}
+                <img
+                    src="{{ car.image.url }}"
+                    alt="{{ car.make }} {{ car.model }}">
+            {% endif %}
+
+            <div>
+                <h2>{{ car.make }} {{ car.model }}</h2>
+                <p>{{ car.year }} | {{ car.category }}</p>
+                <strong>Rs. {{ car.price|floatformat:2 }}</strong>
+            </div>
+
+        </div>
+
+        <!-- Booking Form -->
+        <form method="POST" class="booking-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="booking-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="booking-submit-button">
+                Submit Test Drive Booking
+            </button>
+
+        </form>
+
+        <a href="{% url 'car_detail' car.pk %}"
+           class="booking-back-link">
+            ← Back to Vehicle Details
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

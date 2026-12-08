@@ -1,0 +1,28 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<section class="enquiry-success">
+
+    <div class="success-container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Enquiry Submitted Successfully!</h1>
+
+        <p>
+            Thank you for contacting YO[1] ENTERPRISES.
+            Your enquiry has been received and saved.
+            Our team will review your message.
+        </p>
+
+        <a href="{% url 'home' %}" class="success-button">
+            Return to Home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
